@@ -202,6 +202,16 @@
           }
         }
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://secretaria-ia-149.onrender.com/#llamada-ejemplo",
+      "name": "Llamada de ejemplo: Clínica Dental Sonrisa",
+      "description": "Grabación de 2 minutos y 42 segundos. Cristina, la secretaria virtual de Grupo Loang, atiende a un paciente de la Clínica Dental Sonrisa: le explica un tratamiento, le busca un hueco y le confirma la cita.",
+      "thumbnailUrl": "https://secretaria-ia-149.onrender.com/llamada-ejemplo-poster.jpg",
+      "contentUrl": "https://secretaria-ia-149.onrender.com/llamada-ejemplo.mp4",
+      "uploadDate": "2026-12-01",
+      "duration": "PT2M42S"
     }
   ]
 }
@@ -236,12 +246,26 @@
         <span class="pill"><span class="dot" aria-hidden="true"></span> Prueba gratis 1 semana</span>
         <h1 id="h1">Tu secretaria virtual con IA atiende todas tus llamadas, las 24 horas</h1>
         <p class="lead">¿Dónde va el mensaje que no cogiste? No vuelvas a perder ni una llamada</p>
-        <figure class="hero-example">
-          <figcaption>Llamada de ejemplo</figcaption>
-          <blockquote>
-            <p>Clínica Dental Sonrisa, te atiende Cristina, la asistente virtual</p>
-          </blockquote>
-        </figure>
+        <button type="button" class="hero-call" data-open-video aria-haspopup="dialog" aria-controls="video-modal">
+          <span class="hero-call-badge">Llamada de ejemplo</span>
+          <span class="phone hero-call-frame">
+            <span class="notch" aria-hidden="true"></span>
+            <span class="screen">
+              <img class="hero-call-poster" src="llamada-ejemplo-poster.jpg" width="640" height="360" alt="Llamada de ejemplo: Clínica Dental Sonrisa. Secretaria virtual con IA de Grupo Loang. Pulsa para ver el vídeo de 2 minutos y 42 segundos.">
+              <span class="hero-call-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="who-row">
+                <span class="ava" aria-hidden="true">C</span>
+                <span>
+                  <b>Cristina · Secretaria IA</b>
+                  <span>Clínica Dental Sonrisa · 2 min 42 s</span>
+                </span>
+              </span>
+            </span>
+          </span>
+          <span class="hero-call-quote">Clínica Dental Sonrisa, te atiende Cristina, la asistente virtual</span>
+        </button>
         <div class="hero-cta-primary">
           <a class="btn btn-o" href="#form" data-go-form>Quiero mi prueba gratis</a>
           <a class="btn btn-g" data-tel href="tel:+34639792807">
@@ -614,6 +638,21 @@
     Llamar
   </a>
 </nav>
+
+
+<div id="video-modal" class="video-modal" hidden role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+  <div class="video-modal-backdrop" data-close-video></div>
+  <div class="video-modal-box">
+    <button type="button" class="video-modal-close" data-close-video aria-label="Cerrar el vídeo">
+      <span aria-hidden="true">×</span>
+    </button>
+    <h2 id="video-modal-title" class="visually-hidden">Llamada de ejemplo: Clínica Dental Sonrisa</h2>
+    <video id="video-ejemplo" class="video-ejemplo" controls playsinline webkit-playsinline preload="none" poster="llamada-ejemplo-poster.jpg">
+      <source src="llamada-ejemplo.mp4" type="video/mp4">
+      Tu navegador no reproduce este vídeo.
+    </video>
+  </div>
+</div>
 
 <!-- Aviso de cookies: compacto, no tapa el formulario; se cierra con Aceptar o Rechazar y queda guardado. -->
 <div id="cookie-banner" class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-title" aria-describedby="cookie-desc" hidden>

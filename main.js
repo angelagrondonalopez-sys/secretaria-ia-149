@@ -256,3 +256,47 @@
   var a = document.getElementById('audio-presentacion-player');
   if (a) a.addEventListener('error', function () { a.style.display = 'none'; });
 })();
+
+
+/* Modal: llamada de ejemplo en vídeo */
+(function () {
+  var modal = document.getElementById('video-modal');
+  var video = document.getElementById('video-ejemplo');
+  var openers = document.querySelectorAll('[data-open-video]');
+  if (!modal || !video || !openers.length) return;
+  var lastFocus = null;
+
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('video-open');
+    var closeBtn = modal.querySelector('.video-modal-close');
+    if (closeBtn) closeBtn.focus();
+    var play = video.play();
+    if (play && play.catch) play.catch(function () {});
+  }
+  function closeModal() {
+    if (modal.hidden) return;
+    video.pause();
+    try { video.currentTime = 0; } catch (e) {}
+    modal.hidden = true;
+    document.body.classList.remove('video-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  openers.forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      openModal();
+    });
+  });
+  modal.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('[data-close-video]')) {
+      e.preventDefault();
+      closeModal();
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+})();
