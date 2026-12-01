@@ -1,1 +1,162 @@
-!function(){"use strict";var e="AW-18597096565",t="rk7NCKqV7L8dEPXY5KNF",n="H6OmCK2V7L8dEPXY5KNF";function o(e){return String(e||"").replace(/\D/g,"")}function a(e){return 9===e.length?e.slice(0,3)+" "+e.slice(3,6)+" "+e.slice(6):0===e.indexOf("34")&&11===e.length?a(e.slice(2)):e}function i(t){return t?0===t.indexOf("AW-")?t:e?e+"/"+t:t:""}function r(e){"function"==typeof gtag&&("form"===e&&t&&gtag("event","conversion",{send_to:i(t)}),"tel"===e&&n&&gtag("event","conversion",{send_to:i(n)}))}!function(){var e=o("+34639792807"),t=document.querySelectorAll("[data-tel]"),n=document.querySelectorAll("[data-phone-text]"),i=document.querySelectorAll("[data-phone-label]");if(e.length>=9){document.body.classList.add("has-phone");var r="tel:+34"+(0===e.indexOf("34")?e.slice(2):e),c=a(0===e.indexOf("34")?e.slice(2):e);t.forEach(function(e){e.setAttribute("href",r)}),n.forEach(function(e){e.textContent=c}),i.forEach(function(e){e.textContent=c})}else t.forEach(function(e){e.setAttribute("href","#form")}),n.forEach(function(e){e.textContent="[pendiente]"})}(),function(){var e=new URLSearchParams(location.search),t=document.getElementById("f-gclid");t&&(t.value=e.get("gclid")||"");var n=[];["utm_source","utm_medium","utm_campaign","utm_term","utm_content"].forEach(function(t){e.get(t)&&n.push(t+"="+e.get(t))});var o=document.getElementById("f-utm");o&&(o.value=n.join("&"))}(),document.querySelectorAll("[data-plan]").forEach(function(e){e.addEventListener("click",function(){var t=document.getElementById("f-plan");t&&(t.value=e.getAttribute("data-plan")||"")})}),document.addEventListener("click",function(e){e.target.closest&&e.target.closest('a[href^="tel:"]')&&r("tel")});var c=document.getElementById("leadform");if(c){var l=c.elements.telefono;l&&l.addEventListener("input",function(){l.setCustomValidity("")}),c.addEventListener("submit",function(e){var t,n;if(e.preventDefault(),l&&l.setCustomValidity(!l.value.trim()||(t=l.value,(n=o(t)).length>=9&&n.length<=15)?"":"Escribe un teléfono válido (al menos 9 dígitos)."),c.checkValidity()){var a=c.querySelector("button[type=submit]"),i=document.getElementById("okmsg"),u=document.getElementById("errmsg"),d=a.innerHTML,s=c.getAttribute("data-landing")||(-1!==h("plan").indexOf("129")||-1!==h("plan").indexOf("149")||-1!==h("plan").indexOf("Google Ads")?"149":"99"),m={Nombre:h("nombre"),Telefono:h("telefono"),"Negocio o sector":h("sector"),Provincia:h("provincia"),Plan:h("plan")||"No indicado",Landing:"149"===s?"Google Ads · Prueba gratis 1 semana + 99 €/mes":"Secretaria IA 99 €","Acepta privacidad y llamada":c.elements.privacidad&&c.elements.privacidad.checked?"Sí":"No",GCLID:h("gclid")||"—",UTM:h("utm")||"—",Pagina:location.href,Fecha:(new Date).toLocaleString("es-ES",{timeZone:"Europe/Madrid"}),access_key:"c9c65a74-b6ad-419a-87b5-67832e9e779d",subject:"149"===s?"Nueva solicitud Secretaria IA · Google Ads · prueba gratis 99 €":"Nueva solicitud Secretaria IA 99 €",from_name:"Secretaria IA · Grupo Loang",_honey:h("_honey")};[i,u].forEach(function(e){e&&(e.style.display="none")});var f=m._honey;if(delete m._honey,f)return r("form"),i&&(i.style.display="block"),void c.reset();a.disabled=!0,a.innerHTML="Enviando… un momento";var g=setTimeout(function(){a.innerHTML="Enviando… puede tardar unos segundos"},8e3),v="AbortController"in window?new AbortController:null,p=setTimeout(function(){v&&v.abort()},6e4);fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(m),signal:v?v.signal:void 0}).then(function(e){if(clearTimeout(p),!e.ok)throw new Error("HTTP "+e.status);return e.json().then(function(e){return e},function(){return{}})}).then(function(e){if(e&&(!1===e.success||"false"===e.success))throw new Error(e&&e.message||"Web3Forms rejected");clearTimeout(g),r("form"),i&&(i.style.display="block"),c.reset();var t=document.getElementById("f-gclid"),n=document.getElementById("f-utm");if(t||n){var o=new URLSearchParams(location.search);if(t&&(t.value=o.get("gclid")||""),n){var l=[];["utm_source","utm_medium","utm_campaign","utm_term","utm_content"].forEach(function(e){o.get(e)&&l.push(e+"="+o.get(e))}),n.value=l.join("&")}}a.disabled=!1,a.innerHTML=d}).catch(function(e){window.console&&console.warn("Envío del formulario no completado:",e&&e.message),clearTimeout(g),clearTimeout(p),a.disabled=!1,a.innerHTML=d,u&&(u.style.display="block")})}else c.reportValidity();function h(e){var t=c.elements[e];return t?String(t.value||"").trim():""}})}}(),function(){var e=document.getElementById("audio-presentacion-player");e&&e.addEventListener("error",function(){e.style.display="none"})}(),function(){var e=document.getElementById("audio-demo-sofia");e&&(e.addEventListener("error",function(){e.style.display="none"}),document.querySelectorAll("[data-play-demo]").forEach(function(t){t.addEventListener("click",function(t){var n=document.getElementById("demo");n&&n.scrollIntoView&&(t.preventDefault(),n.scrollIntoView({behavior:"smooth",block:"start"}));var o=document.getElementById("audio-presentacion-player");o&&!o.paused&&o.pause();var a=e.play();a&&a.catch&&a.catch(function(){})})}))}();
+/* Secretaria IA · Grupo Loang — landing de Google Ads (secretaria-ia-149)
+ *
+ * CONFIGURACIÓN (editar solo este bloque):
+ * - WEB3FORMS_KEY: clave de Web3Forms. Cambiarla por la clave NUEVA creada con
+ *   angelagrondonalopez@gmail.com en cuanto llegue (la actual no llega a su correo).
+ * - COPIA_FORMSUBMIT: copia de seguridad de cada solicitud vía FormSubmit (AJAX).
+ *   La primera vez FormSubmit manda un correo «Activate» a ese buzón: hay que pulsarlo
+ *   una vez. Vacío = sin copia.
+ * - ADS_*: etiqueta y conversiones de Google Ads (formulario y clic en teléfono).
+ */
+(function () {
+  'use strict';
+
+  var WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+  var WEB3FORMS_KEY = '5dedf6c3-c29d-44ff-9613-41d0ce4189f7';
+  var COPIA_FORMSUBMIT = 'https://formsubmit.co/ajax/angelagrondonalopez@gmail.com';
+  var TELEFONO = '+34639792807';
+  var ADS_ID = 'AW-18597096565';
+  var ADS_CONV_FORM = 'rk7NCKqV7L8dEPXY5KNF';   // «Formulario Secretaria IA» (principal)
+  var ADS_CONV_TEL = 'H6OmCK2V7L8dEPXY5KNF';    // «Clic teléfono Secretaria IA» (secundaria)
+
+  function digits(x) { return String(x || '').replace(/\D/g, ''); }
+  function telValido(x) { var d = digits(x); return d.length >= 9 && d.length <= 15; }
+  function formatTel(d) {
+    if (d.length === 9) return d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6);
+    if (d.indexOf('34') === 0 && d.length === 11) return formatTel(d.slice(2));
+    return d;
+  }
+  function conv(kind) {
+    if (typeof gtag !== 'function') return;
+    var label = kind === 'tel' ? ADS_CONV_TEL : ADS_CONV_FORM;
+    if (label) gtag('event', 'conversion', { send_to: ADS_ID + '/' + label });
+  }
+
+  /* Teléfono visible y enlaces tel: */
+  (function () {
+    var d = digits(TELEFONO);
+    if (d.length < 9) return;
+    var local = d.indexOf('34') === 0 ? d.slice(2) : d;
+    document.body.classList.add('has-phone');
+    document.querySelectorAll('[data-tel]').forEach(function (a) { a.setAttribute('href', 'tel:+34' + local); });
+    document.querySelectorAll('[data-phone-text], [data-phone-label]').forEach(function (n) { n.textContent = formatTel(local); });
+  })();
+
+  /* gclid + UTM para atribuir el lead */
+  function fillTracking() {
+    var p = new URLSearchParams(location.search), u = [];
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) { if (p.get(k)) u.push(k + '=' + p.get(k)); });
+    var g = document.getElementById('f-gclid'), ut = document.getElementById('f-utm');
+    if (g) g.value = p.get('gclid') || p.get('gbraid') || p.get('wbraid') || '';
+    if (ut) ut.value = u.join('&');
+  }
+  fillTracking();
+
+  document.querySelectorAll('[data-plan]').forEach(function (b) {
+    b.addEventListener('click', function () { var f = document.getElementById('f-plan'); if (f) f.value = b.getAttribute('data-plan') || ''; });
+  });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href^="tel:"]')) conv('tel'); });
+
+  function postJSON(url, body, ms) {
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var tm = setTimeout(function () { if (ctl) ctl.abort(); }, ms || 30000);
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      clearTimeout(tm);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json().catch(function () { return {}; });
+    }).then(function (d) {
+      if (d && (d.success === false || d.success === 'false')) throw new Error(d.message || 'rechazado');
+      return d;
+    }, function (e) { clearTimeout(tm); throw e; });
+  }
+
+  var form = document.getElementById('leadform');
+  if (!form) return;
+  var tel = form.elements.telefono;
+  if (tel) tel.addEventListener('input', function () { tel.setCustomValidity(''); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (tel) tel.setCustomValidity(tel.value.trim() && !telValido(tel.value) ? 'Escribe un teléfono válido (al menos 9 dígitos).' : '');
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    function val(n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; }
+    var btn = form.querySelector('button[type=submit]');
+    var ok = document.getElementById('okmsg'), err = document.getElementById('errmsg');
+    var txtBtn = btn.innerHTML;
+    [ok, err].forEach(function (n) { if (n) n.style.display = 'none'; });
+
+    if (val('_honey')) { if (ok) ok.style.display = 'block'; form.reset(); return; } // bot: no se envía ni cuenta
+
+    var empresa = val('sector');
+    var asunto = 'Nueva solicitud · ' + (empresa || 'sin nombre') + ' · ' + val('telefono') + ' · Google Ads prueba gratis';
+    // Solo los campos que existen en este formulario (empresa + teléfono).
+    var datos = {
+      'Nombre de la empresa': empresa,
+      'Teléfono': val('telefono'),
+      'Plan': val('plan') || 'No indicado',
+      'Landing': 'Google Ads · Prueba gratis 1 semana + 99 €/mes',
+      'Acepta privacidad y llamada': form.elements.privacidad && form.elements.privacidad.checked ? 'Sí' : 'No',
+      'Viene de un anuncio (GCLID)': val('gclid') || 'No',
+      'UTM': val('utm') || '—',
+      'Página': location.href,
+      'Fecha': new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid' })
+    };
+    if (val('nombre')) datos['Nombre'] = val('nombre');
+    if (val('provincia')) datos['Provincia'] = val('provincia');
+
+    btn.disabled = true;
+    btn.innerHTML = 'Enviando… un momento';
+    var lento = setTimeout(function () { btn.innerHTML = 'Enviando… puede tardar unos segundos'; }, 8000);
+
+    var w3 = postJSON(WEB3FORMS_ENDPOINT, Object.assign({ access_key: WEB3FORMS_KEY, subject: asunto, from_name: 'Secretaria IA · Grupo Loang' }, datos), 30000);
+    var fs = COPIA_FORMSUBMIT
+      ? postJSON(COPIA_FORMSUBMIT, Object.assign({ _subject: asunto, _template: 'table', _captcha: 'false' }, datos), 45000)
+      : Promise.reject(new Error('sin copia'));
+
+    // Basta con que llegue por UNA de las dos vías.
+    var hecho = false, fallos = 0;
+    function exito() {
+      if (hecho) return; hecho = true;
+      clearTimeout(lento);
+      conv('form');
+      if (ok) ok.style.display = 'block';
+      form.reset(); fillTracking();
+      btn.disabled = false; btn.innerHTML = txtBtn;
+    }
+    function fallo(x) {
+      if (window.console) console.warn('Envío no completado:', x && x.message);
+      if (++fallos < 2 || hecho) return;
+      clearTimeout(lento);
+      btn.disabled = false; btn.innerHTML = txtBtn;
+      if (err) err.style.display = 'block';
+    }
+    w3.then(exito, fallo);
+    fs.then(exito, fallo);
+  });
+})();
+
+/* Si falta el MP3, se oculta el reproductor */
+(function () {
+  var a = document.getElementById('audio-presentacion-player');
+  if (a) a.addEventListener('error', function () { a.style.display = 'none'; });
+})();
+(function () {
+  var a = document.getElementById('audio-demo-sofia');
+  if (!a) return;
+  a.addEventListener('error', function () { a.style.display = 'none'; });
+  document.querySelectorAll('[data-play-demo]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      var d = document.getElementById('demo');
+      if (d && d.scrollIntoView) { e.preventDefault(); d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      var p = document.getElementById('audio-presentacion-player');
+      if (p && !p.paused) p.pause();
+      var r = a.play(); if (r && r.catch) r.catch(function () {});
+    });
+  });
+})();

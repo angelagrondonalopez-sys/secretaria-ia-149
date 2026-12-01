@@ -24,14 +24,19 @@
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preload" href="logo-grupo-loang.png" as="image">
 <link rel="stylesheet" href="styles.css">
-<!-- Google tag (gtag.js) · Secretaria IA. Las conversiones (formulario y clic en teléfono) se disparan desde main.js. -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18597096565"></script>
+<!-- Google tag (gtag.js) · Secretaria IA. Consent Mode v2: denegado por defecto hasta que el visitante acepte el aviso de cookies.
+     Las conversiones (formulario y clic en teléfono) se disparan desde main.js; sin consentimiento Google las mide sin cookies (modelado). -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  var __lc = (function () { try { return localStorage.getItem('loang-cookies') || ''; } catch (e) { return ''; } })();
+  var __cc = __lc === 'accepted' ? 'granted' : 'denied';
+  gtag('consent', 'default', { ad_storage: __cc, analytics_storage: __cc, ad_user_data: __cc, ad_personalization: __cc, wait_for_update: 400 });
+  gtag('set', 'url_passthrough', true);
   gtag('js', new Date());
   gtag('config', 'AW-18597096565');
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18597096565"></script>
 
 <script type="application/ld+json">
 {
@@ -640,6 +645,44 @@
   </a>
 </nav>
 
+<!-- Aviso de cookies: compacto, no tapa el formulario; se cierra con Aceptar o Rechazar y queda guardado. -->
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-title" aria-describedby="cookie-desc" hidden>
+  <div class="cookie-in">
+    <p id="cookie-title" class="cookie-title">Cookies</p>
+    <p id="cookie-desc" class="cookie-desc">Usamos cookies para medir el rendimiento de nuestros anuncios. <a href="https://grupoloang.es/politica-de-cookies">Política de cookies</a>.</p>
+    <div class="cookie-actions">
+      <button type="button" class="btn cookie-no" data-cookies="reject">Rechazar</button>
+      <button type="button" class="btn btn-o cookie-ok" data-cookies="accept">Aceptar</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'loang-cookies';
+  var banner = document.getElementById('cookie-banner');
+  if (!banner) return;
+  function read() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function apply(v) {
+    if (typeof gtag !== 'function') return;
+    var c = v === 'accepted' ? 'granted' : 'denied';
+    gtag('consent', 'update', { ad_storage: c, analytics_storage: c, ad_user_data: c, ad_personalization: c });
+  }
+  function hide() { banner.hidden = true; document.body.classList.remove('has-cookie-banner'); }
+  function show() { banner.hidden = false; document.body.classList.add('has-cookie-banner'); }
+  var saved = read();
+  if (saved === 'accepted' || saved === 'rejected') { hide(); apply(saved); } else show();
+  function choose(v) { write(v); apply(v); hide(); }
+  function onTap(e) {
+    var btn = e.target.closest('[data-cookies]');
+    if (!btn) return;
+    e.preventDefault();
+    choose(btn.getAttribute('data-cookies') === 'reject' ? 'rejected' : 'accepted');
+  }
+  banner.addEventListener('click', onTap);
+  banner.addEventListener('touchend', onTap, { passive: false });
+})();
+</script>
 <script src="main.js" defer></script>
 </body>
 </html>

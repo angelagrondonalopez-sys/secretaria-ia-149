@@ -31,3 +31,14 @@
 /* Opiniones de Secretaria IA (7 tarjetas; sin logos ni schema de reseñas) */
 @media (min-width:720px){.testimonials{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1000px){.testimonials{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== Aviso de cookies (compacto, no cubre el hero) ===== */
+.cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(27,27,31,.08)}
+.cookie-in{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.cookie-title{font-weight:800;font-size:14px;margin:0}
+.cookie-desc{flex:1 1 220px;font-size:13px;line-height:1.4;color:var(--mut);margin:0}
+.cookie-desc a{font-weight:700;color:var(--ink);text-underline-offset:2px}
+.cookie-actions{display:flex;gap:8px;margin-left:auto}
+.cookie-actions .btn{padding:10px 16px;font-size:15px;min-height:44px;min-width:108px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cookie-no{background:#fff;color:var(--ink);border:2px solid var(--line)}
+body.has-cookie-banner{padding-bottom:120px}
