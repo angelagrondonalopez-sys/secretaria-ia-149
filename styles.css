@@ -106,3 +106,7 @@ body.video-open{overflow:hidden}
 
 /* Oferta de lanzamiento (sección de precio) */
 .plan .gift .gift-launch{margin:0 0 12px;padding:10px 12px;font-size:15px;font-weight:800;line-height:1.4;color:#fff;background:var(--o);border-radius:10px}
+
+/* Distintivo Google Ads junto a la oferta */
+.plan .gift .gift-launch{display:flex;align-items:flex-start;gap:10px}
+.gads-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);margin-top:1px}
