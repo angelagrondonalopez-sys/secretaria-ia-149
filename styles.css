@@ -103,3 +103,6 @@ html{scroll-padding-top:80px}
 .video-ejemplo{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;vertical-align:middle}
 body.video-open{overflow:hidden}
 
+
+/* Oferta de lanzamiento (sección de precio) */
+.plan .gift .gift-launch{margin:0 0 12px;padding:10px 12px;font-size:15px;font-weight:800;line-height:1.4;color:#fff;background:var(--o);border-radius:10px}

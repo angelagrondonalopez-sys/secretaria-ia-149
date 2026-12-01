@@ -1,4 +1,4 @@
-# Landing solo para campañas de Google Ads. No se indexa con <meta name="robots" content="noindex, follow">.
-# No se bloquea el rastreo para que Google (y AdsBot) puedan leer la página y evaluarla.
 User-agent: *
 Allow: /
+
+Sitemap: https://secretaria-ia-149.onrender.com/sitemap.xml
