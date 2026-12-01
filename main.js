@@ -1,19 +1,17 @@
 /* Secretaria IA · Grupo Loang — landing de Google Ads (secretaria-ia-149)
  *
  * CONFIGURACIÓN (editar solo este bloque):
- * - WEB3FORMS_KEY: clave de Web3Forms. Cambiarla por la clave NUEVA creada con
- *   angelagrondonalopez@gmail.com en cuanto llegue (la actual no llega a su correo).
- * - COPIA_FORMSUBMIT: copia de seguridad de cada solicitud vía FormSubmit (AJAX).
- *   La primera vez FormSubmit manda un correo «Activate» a ese buzón: hay que pulsarlo
- *   una vez. Vacío = sin copia.
+ * - WEB3FORMS_KEY: clave de Web3Forms (cuenta angelagrondonalopez@gmail.com).
  * - ADS_*: etiqueta y conversiones de Google Ads (formulario y clic en teléfono).
+ *
+ * El formulario solo se envía por Web3Forms. Si el envío falla (red, bloqueador
+ * o extensión), se muestra un error en español con el teléfono de contacto.
  */
 (function () {
   'use strict';
 
   var WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
   var WEB3FORMS_KEY = '5dedf6c3-c29d-44ff-9613-41d0ce4189f7';
-  var COPIA_FORMSUBMIT = 'https://formsubmit.co/ajax/angelagrondonalopez@gmail.com';
   var TELEFONO = '+34639792807';
   var ADS_ID = 'AW-18597096565';
   var ADS_CONV_FORM = 'rk7NCKqV7L8dEPXY5KNF';   // «Formulario Secretaria IA» (principal)
@@ -22,8 +20,9 @@
   function digits(x) { return String(x || '').replace(/\D/g, ''); }
   function telValido(x) { var d = digits(x); return d.length >= 9 && d.length <= 15; }
   function formatTel(d) {
+    d = digits(d);
+    if (d.indexOf('34') === 0 && d.length === 11) d = d.slice(2);
     if (d.length === 9) return d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6);
-    if (d.indexOf('34') === 0 && d.length === 11) return formatTel(d.slice(2));
     return d;
   }
   function conv(kind) {
@@ -55,6 +54,28 @@
   document.querySelectorAll('[data-plan]').forEach(function (b) {
     b.addEventListener('click', function () { var f = document.getElementById('f-plan'); if (f) f.value = b.getAttribute('data-plan') || ''; });
   });
+
+  /* Lleva al formulario (#form, sitelink de Ads) y deja el foco en el primer campo.
+     Sin esto, en el móvil el formulario ya está casi a la vista y el botón parece que no hace nada;
+     además la cabecera fija tapa el título y el campo no recibe el foco. */
+  function irAlFormulario() {
+    var card = document.getElementById('form') || document.getElementById('leadform');
+    var first = document.getElementById('f-sector');
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 400);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-go-form], a[href="#form"]');
+    if (!a) return;
+    e.preventDefault();
+    if (history.replaceState) history.replaceState(null, '', '#form');
+    else location.hash = 'form';
+    irAlFormulario();
+  });
+  if (location.hash === '#form') {
+    setTimeout(irAlFormulario, 50);
+  }
+
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href^="tel:"]')) conv('tel'); });
 
   function postJSON(url, body, ms) {
@@ -78,27 +99,103 @@
   var form = document.getElementById('leadform');
   if (!form) return;
   var tel = form.elements.telefono;
-  if (tel) tel.addEventListener('input', function () { tel.setCustomValidity(''); });
+  var sector = form.elements.sector;
+  var priv = form.elements.privacidad;
+
+  function hint(id, msg) {
+    var h = document.getElementById(id);
+    if (!h) return;
+    h.textContent = msg || '';
+    if (msg) h.hidden = false;
+    else { h.hidden = true; h.textContent = ''; }
+  }
+  function clearHints() {
+    hint('err-sector', '');
+    hint('err-tel', '');
+    hint('err-priv', '');
+    [sector, tel].forEach(function (el) {
+      if (!el) return;
+      el.classList.remove('is-invalid');
+      el.removeAttribute('aria-invalid');
+    });
+    var legal = form.querySelector('.legal-c');
+    if (legal) legal.classList.remove('is-invalid');
+    if (priv) priv.removeAttribute('aria-invalid');
+    if (tel) tel.setCustomValidity('');
+  }
+  function showFieldErrors() {
+    clearHints();
+    var ok = true;
+    var first = null;
+    if (sector && !String(sector.value || '').trim()) {
+      hint('err-sector', 'Escribe el nombre de tu empresa.');
+      sector.classList.add('is-invalid');
+      sector.setAttribute('aria-invalid', 'true');
+      first = first || sector;
+      ok = false;
+    }
+    if (tel) {
+      var t = String(tel.value || '').trim();
+      if (!t) {
+        hint('err-tel', 'Escribe tu teléfono.');
+        tel.classList.add('is-invalid');
+        tel.setAttribute('aria-invalid', 'true');
+        first = first || tel;
+        ok = false;
+      } else if (!telValido(t)) {
+        hint('err-tel', 'Escribe un teléfono válido (al menos 9 dígitos).');
+        tel.classList.add('is-invalid');
+        tel.setAttribute('aria-invalid', 'true');
+        first = first || tel;
+        ok = false;
+      }
+    }
+    if (priv && !priv.checked) {
+      hint('err-priv', 'Marca la casilla para aceptar la política de privacidad y que te llamemos.');
+      var legal = form.querySelector('.legal-c');
+      if (legal) legal.classList.add('is-invalid');
+      priv.setAttribute('aria-invalid', 'true');
+      first = first || priv;
+      ok = false;
+    }
+    if (first && first.focus) first.focus({ preventScroll: true });
+    if (first && first.scrollIntoView) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return ok;
+  }
+  if (tel) tel.addEventListener('input', function () { hint('err-tel', ''); tel.classList.remove('is-invalid'); tel.setCustomValidity(''); });
+  if (sector) sector.addEventListener('input', function () { hint('err-sector', ''); sector.classList.remove('is-invalid'); });
+  if (priv) priv.addEventListener('change', function () {
+    hint('err-priv', '');
+    var legal = form.querySelector('.legal-c');
+    if (legal) legal.classList.remove('is-invalid');
+  });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (tel) tel.setCustomValidity(tel.value.trim() && !telValido(tel.value) ? 'Escribe un teléfono válido (al menos 9 dígitos).' : '');
-    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (!showFieldErrors()) return;
 
     function val(n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; }
     var btn = form.querySelector('button[type=submit]');
-    var ok = document.getElementById('okmsg'), err = document.getElementById('errmsg');
+    var err = document.getElementById('errmsg');
+    var panel = document.getElementById('form-panel');
+    var done = document.getElementById('form-ok');
     var txtBtn = btn.innerHTML;
-    [ok, err].forEach(function (n) { if (n) n.style.display = 'none'; });
+    if (err) err.style.display = 'none';
+    clearHints();
 
-    if (val('_honey')) { if (ok) ok.style.display = 'block'; form.reset(); return; } // bot: no se envía ni cuenta
+    if (val('_honey')) {
+      if (panel) panel.hidden = true;
+      if (done) done.hidden = false;
+      form.reset();
+      return;
+    }
 
     var empresa = val('sector');
-    var asunto = 'Nueva solicitud · ' + (empresa || 'sin nombre') + ' · ' + val('telefono') + ' · Google Ads prueba gratis';
-    // Solo los campos que existen en este formulario (empresa + teléfono).
+    var telefonoEscrito = val('telefono');
+    var asunto = 'Nueva solicitud · ' + (empresa || 'sin nombre') + ' · ' + telefonoEscrito + ' · Google Ads prueba gratis';
     var datos = {
       'Nombre de la empresa': empresa,
-      'Teléfono': val('telefono'),
+      'Teléfono': telefonoEscrito,
       'Plan': val('plan') || 'No indicado',
       'Landing': 'Google Ads · Prueba gratis 1 semana + 99 €/mes',
       'Acepta privacidad y llamada': form.elements.privacidad && form.elements.privacidad.checked ? 'Sí' : 'No',
@@ -112,51 +209,50 @@
 
     btn.disabled = true;
     btn.innerHTML = 'Enviando… un momento';
-    var lento = setTimeout(function () { btn.innerHTML = 'Enviando… puede tardar unos segundos'; }, 8000);
+    var lento = setTimeout(function () { btn.innerHTML = 'Enviando… puede tardar unos segundos'; }, 4000);
 
-    var w3 = postJSON(WEB3FORMS_ENDPOINT, Object.assign({ access_key: WEB3FORMS_KEY, subject: asunto, from_name: 'Secretaria IA · Grupo Loang' }, datos), 30000);
-    var fs = COPIA_FORMSUBMIT
-      ? postJSON(COPIA_FORMSUBMIT, Object.assign({ _subject: asunto, _template: 'table', _captcha: 'false' }, datos), 45000)
-      : Promise.reject(new Error('sin copia'));
-
-    // Basta con que llegue por UNA de las dos vías.
-    var hecho = false, fallos = 0;
-    function exito() {
-      if (hecho) return; hecho = true;
+    postJSON(WEB3FORMS_ENDPOINT, Object.assign({
+      access_key: WEB3FORMS_KEY,
+      subject: asunto,
+      from_name: 'Secretaria IA · Grupo Loang'
+    }, datos), 30000).then(function () {
       clearTimeout(lento);
       conv('form');
-      if (ok) ok.style.display = 'block';
-      form.reset(); fillTracking();
-      btn.disabled = false; btn.innerHTML = txtBtn;
-    }
-    function fallo(x) {
-      if (window.console) console.warn('Envío no completado:', x && x.message);
-      if (++fallos < 2 || hecho) return;
+      form.reset();
+      fillTracking();
+      btn.disabled = false;
+      btn.innerHTML = txtBtn;
+      var telOk = document.getElementById('form-ok-tel');
+      if (telOk) telOk.textContent = formatTel(telefonoEscrito) || telefonoEscrito;
+      if (panel) panel.hidden = true;
+      if (done) {
+        done.hidden = false;
+        if (done.scrollIntoView) done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, function (x) {
       clearTimeout(lento);
-      btn.disabled = false; btn.innerHTML = txtBtn;
-      if (err) err.style.display = 'block';
-    }
-    w3.then(exito, fallo);
-    fs.then(exito, fallo);
+      btn.disabled = false;
+      btn.innerHTML = txtBtn;
+      if (window.console) console.warn('Envío no completado:', x && x.message);
+      if (err) {
+        var blocked = x && (x.name === 'TypeError' || /failed to fetch|networkerror|load failed|blocked/i.test(String(x.message || x)));
+        var aborted = x && (x.name === 'AbortError' || /aborted/i.test(String(x.message || x)));
+        if (blocked) {
+          err.innerHTML = 'No hemos podido enviar tus datos. Puede que un bloqueador, una VPN o una extensión esté impidiendo el envío. Desactívala para esta página o llámanos al <a data-tel href="tel:+34639792807">639 792 807</a>.';
+        } else if (aborted) {
+          err.innerHTML = 'La conexión ha tardado demasiado. Llámanos al <a data-tel href="tel:+34639792807">639 792 807</a> o inténtalo de nuevo en un momento.';
+        } else {
+          err.innerHTML = 'No hemos podido enviar tus datos. Llámanos al <a data-tel href="tel:+34639792807">639 792 807</a> o inténtalo de nuevo en un momento.';
+        }
+        err.style.display = 'block';
+        if (err.scrollIntoView) err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
   });
 })();
 
-/* Si falta el MP3, se oculta el reproductor */
+/* Si falta el MP3 de presentación, se oculta el reproductor */
 (function () {
   var a = document.getElementById('audio-presentacion-player');
   if (a) a.addEventListener('error', function () { a.style.display = 'none'; });
-})();
-(function () {
-  var a = document.getElementById('audio-demo-sofia');
-  if (!a) return;
-  a.addEventListener('error', function () { a.style.display = 'none'; });
-  document.querySelectorAll('[data-play-demo]').forEach(function (b) {
-    b.addEventListener('click', function (e) {
-      var d = document.getElementById('demo');
-      if (d && d.scrollIntoView) { e.preventDefault(); d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-      var p = document.getElementById('audio-presentacion-player');
-      if (p && !p.paused) p.pause();
-      var r = a.play(); if (r && r.catch) r.catch(function () {});
-    });
-  });
 })();
